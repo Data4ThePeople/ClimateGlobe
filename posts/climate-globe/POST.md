@@ -5,8 +5,8 @@ slug: climate-globe
 date: 2026-09-13
 time: 16:11:00-04:00
 section: Visualization
-hero: images/climate-globe-hero-1680x1080.png
-hero_alt: A 3D globe centered on the Atlantic Ocean, colored by how much warmer August 2026 was than the same month in 1880-1900. Nearly the whole surface is red; the darkest reds cover Europe, North Africa, the Middle East, and the Arctic. Beside it: +1.60°C global average, 77% of land area and 73% of today's population above 1.5°C. Built by Data 4 The People from NASA GISTEMP data.
+hero: images/v2/climate-globe-hero-1680x1080.png
+hero_alt: Words: How much warmer is each part of the world? August 2026 against the 1880-1900 average. Beside them, a globe centered on the Atlantic Ocean. Orange areas were warmer than the same month in 1880-1900 and blue areas were cooler. Nearly the whole visible surface is orange, darkest over southern Europe and North Africa. Small blue patches are at the southern tip of South America and by Antarctica. Gray areas have no data. Data 4 The People.
 meta_title: Global Warming Map: Temperature Change Since 1880, by Month
 description: Interactive map of global warming: spin the globe to see the temperature change in every part of the world since 1880 and where it has passed 1.5°C. NASA data.
 keywords: global warming map, map of climate change, temperature change since 1880, climate change facts, 1.5 degrees Celsius, pre-industrial baseline, NASA GISTEMP, interactive globe
@@ -56,7 +56,7 @@ Pick a month, then press play. The globe runs through every year of that month s
 
 Drag to spin it. Hover for the value at any point. The chart under the numbers tracks the two shares across every year of the chosen month.
 
-The tool is free to use and free to embed. It is also available as a full page at [data4thepeople.github.io/ClimateGlobe](https://data4thepeople.github.io/ClimateGlobe/dist/index.html), where you can link straight to a view: add #month=3&year=1998 to the end of the address to open March 1998, hot=1 to highlight only the areas above 1.5°C, avg=1 for the 10-year average, and base=nasa for NASA's 1951-1980 baseline.
+The tool is free to use and free to embed. It is also available as a [full page](https://data4thepeople.github.io/ClimateGlobe/dist/index.html), where you can link straight to a view: add #month=3&year=1998 to the end of the address to open March 1998, hot=1 to highlight only the areas above 1.5°C, avg=1 for the 10-year average, and base=nasa for NASA's 1951-1980 baseline.
 
 ### How to read it
 
@@ -221,7 +221,7 @@ We would rather tell you the edges of this than have you find them.
 
 ::: spacer
 
-The code, the build steps, and the published files are at [github.com/Data4ThePeople/ClimateGlobe](https://github.com/Data4ThePeople/ClimateGlobe). You need NASA's GISTEMP grid file, the GHS-POP 2025 population grid, the three Natural Earth files, and Python. The transformations are the nine steps above; the statistics are averages and weighted sums. If you do it and get something different from us, we want to know. Tell us, and we will look.
+The code, the build steps, and the published files are in [our GitHub repository](https://github.com/Data4ThePeople/ClimateGlobe). You need NASA's GISTEMP grid file, the GHS-POP 2025 population grid, the three Natural Earth files, and Python. The transformations are the nine steps above; the statistics are averages and weighted sums. If you do it and get something different from us, we want to know. Tell us, and we will look.
 
 ::: divider
 
