@@ -1,4 +1,4 @@
-"""Render dist/index.html (August inlined), dist/data/mMM.gz for the other months, and
+"""Render dist/index.html (latest month inlined), dist/data/mMM.gz for the other months, and
 dist/data/nasa/mMM.gz (NASA's 1951-1980 baseline, fetched only when that view is chosen).
 
 Run:  PYTHONPATH=src .venv/bin/python -m climateglobe.build
@@ -63,26 +63,27 @@ def build():
     meta = json.loads((C.WORK / "meta.json").read_text())
     stats = json.loads((C.WORK / "stats.json").read_text())
     landfrac = np.load(C.WORK / "landfrac.npy")
+    latest_month = meta["latest_month"]             # the page opens on the latest month in the file
 
     inline_b64 = None
     for m in range(1, 13):
         raw = pack_month(m, meta)
         gz = write_gz(C.DIST_DATA / f"m{m:02d}.gz", raw)
-        if m == C.DEFAULT_MONTH:
+        if m == latest_month:
             inline_b64 = base64.b64encode(gz).decode("ascii")
         print(f"m{m:02d}.gz  {len(raw)/1e6:.2f} MB -> {len(gz)/1e6:.2f} MB")
         nasa = write_gz(C.DIST_DATA / "nasa" / f"m{m:02d}.gz", pack_month(m, meta, "frames_nasa"))
         print(f"nasa/m{m:02d}.gz  {len(nasa)/1e6:.2f} MB")
 
-    last = meta["years"][str(C.DEFAULT_MONTH)][-1]
+    last = meta["years"][str(latest_month)][-1]
     payload = {
         "meta": {k: meta[k] for k in ("threshold", "baseline", "trailing", "q_scale", "q_offset", "years", "fallback_cells", "offset", "nasa_start")},
         "stats": stats,
         "geo": geo_lines(),
         "months": C.MONTH_NAMES,
-        "defaultMonth": C.DEFAULT_MONTH,
+        "defaultMonth": latest_month,
         "latestYear": last,
-        "inline": {"month": C.DEFAULT_MONTH, "b64": inline_b64},
+        "inline": {"month": latest_month, "b64": inline_b64},
     }
     env = Environment(loader=FileSystemLoader(str(C.TEMPLATES)), autoescape=False)
     html = env.get_template("index.html.j2").render(
@@ -92,8 +93,8 @@ def build():
         payload=json.dumps(payload, separators=(",", ":")).replace("</", "<\\/"),
         logo_dark=data_uri(C.ROOT / "logo" / "d4tp-text-dark.svg"),
         logo_light=data_uri(C.ROOT / "logo" / "d4tp-text-light_3.svg"),
-        latest=f"{C.MONTH_NAMES[C.DEFAULT_MONTH-1]} {last}",
-        fallback_pct=round(100 * meta["fallback_cells"][str(C.DEFAULT_MONTH)] / landfrac.size),
+        latest=f"{C.MONTH_NAMES[latest_month-1]} {last}",
+        fallback_pct=round(100 * meta["fallback_cells"][str(latest_month)] / landfrac.size),
     )
     out = C.DIST / "index.html"
     out.write_text(html, encoding="utf-8")
@@ -106,8 +107,8 @@ def build():
     ext = [u for u in ("https://",) if u in text.replace("https://www.data4thepeople.com", "").replace("https://data.giss.nasa.gov", "").replace("https://human-settlement.emergency.copernicus.eu", "").replace("https://www.naturalearthdata.com", "")]
     assert not ext, "unexpected external reference"
     rt = gzip.decompress(base64.b64decode(inline_b64))
-    assert rt == pack_month(C.DEFAULT_MONTH, meta), "inline payload does not round-trip"
-    print(f"dist/index.html {len(text)/1e6:.2f} MB, inline month {C.DEFAULT_MONTH} verified")
+    assert rt == pack_month(latest_month, meta), "inline payload does not round-trip"
+    print(f"dist/index.html {len(text)/1e6:.2f} MB, inline month {latest_month} verified")
 
 
 if __name__ == "__main__":

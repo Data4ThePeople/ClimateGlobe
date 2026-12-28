@@ -4,16 +4,18 @@ subtitle: An interactive map of climate change since 1880. Spin the globe, pick 
 slug: climate-globe
 date: 2026-09-13
 time: 16:11:00-04:00
+updated: 2026-12-28
+updated_time: 18:47:00-05:00
 section: Visualization
 hero: images/v2/climate-globe-hero-1680x1080.png
-hero_alt: Words: How much warmer is each part of the world? August 2026 against the 1880-1900 average. Beside them, a globe centered on the Atlantic Ocean. Orange areas were warmer than the same month in 1880-1900 and blue areas were cooler. Nearly the whole visible surface is orange, darkest over southern Europe and North Africa. Small blue patches are at the southern tip of South America and by Antarctica. Gray areas have no data. Data 4 The People.
+hero_alt: Words: How much warmer is each part of the world? November 2026 against the 1880-1900 average. Beside them, a globe centered on the Atlantic Ocean. Orange areas were warmer than the same month in 1880-1900 and blue areas were cooler. Most of the visible surface is orange, darkest over northern Canada, Greenland and northern Russia. Blue patches are south of Greenland and in southern Africa. Gray areas have no data. Data 4 The People.
 meta_title: Global Warming Map: Temperature Change Since 1880, by Month
 description: Interactive map of global warming: spin the globe to see the temperature change in every part of the world since 1880 and where it has passed 1.5°C. NASA data.
 keywords: global warming map, map of climate change, temperature change since 1880, climate change facts, 1.5 degrees Celsius, pre-industrial baseline, NASA GISTEMP, interactive globe
 schema_type: dataset
 dataset_name: Monthly temperature change vs. 1880-1900 for every 2° grid cell on Earth, 1880-2026
-dataset_description: Monthly surface temperature anomaly for every 2°x2° cell on Earth relative to that cell's own 1880-1900 average for the same calendar month, January 1880 through August 2026, with the share of land area and of 2025 population above 1.5°C. Built from NASA GISTEMP v4, GHS-POP 2025 and Natural Earth. An optional view shows NASA's own anomalies against 1951-1980, from 1951 on.
-temporal: 1880-01/2026-08
+dataset_description: Monthly surface temperature anomaly for every 2°x2° cell on Earth relative to that cell's own 1880-1900 average for the same calendar month, January 1880 through November 2026, with the share of land area and of 2025 population above 1.5°C. Built from NASA GISTEMP v4, GHS-POP 2025 and Natural Earth. An optional view shows NASA's own anomalies against 1951-1980, from 1951 on.
+temporal: 1880-01/2026-11
 spatial: World
 measured: Surface temperature anomaly vs. 1880-1900|degrees Celsius; Share of land area above 1.5°C|percent; Share of population above 1.5°C|percent
 sources: https://data.giss.nasa.gov/gistemp/|https://human-settlement.emergency.copernicus.eu/ghs_pop.php|https://www.naturalearthdata.com/
@@ -63,19 +65,19 @@ The tool is free to use and free to embed. It is also available as a [full page]
 - **Color** runs from blue (cooler than 1880-1900) through white (no change) to red (warmer). Pale red means warmer but still under 1.5°C. The red darkens past 1.5°C and reaches its deepest shade at 6°C. The legend marks the 1.5°C point.
 - **Highlight only areas above 1.5°C** turns everything at or below the line gray, so the areas past it stand out.
 - **10-year average of this month** replaces the single month with the average of the last ten of that month. This is the better match for how the 1.5°C target is defined, and it is much less jumpy.
-- **NASA's 1951-1980 baseline** shows NASA's numbers as published, measured from 1951-1980 instead of 1880-1900. That period has far more measurements. It was also already warmer, so 1.5°C above it is a higher bar and the numbers are lower. This view starts in 1951 and uses no earlier data.
+- **NASA's 1951-1980 baseline** shows NASA's numbers as published, measured from 1951-1980 instead of 1880-1900. That period has far more measurements. It was also already warmer, so 1.5°C above it is a higher bar and the global average is lower. This view starts in 1951 and uses no earlier data.
 - **Gray patches** are places where NASA reports no value for that month. Early years have many. The note above the legend says how much of the land and population had data.
 - **The three numbers** are the global average change, the share of land area above 1.5°C, and the share of today's population living where it is above 1.5°C. All three follow the month, year, and average setting you choose.
 
 ### What it shows right now
 
-As of NASA's September 2026 release, the latest month is August 2026. Against the same month in 1880-1900:
+As of NASA's December 2026 release, the latest month is November 2026. Against the same month in 1880-1900:
 
-- The global average was 1.60°C warmer.
-- 77% of the world's land area was more than 1.5°C warmer.
-- 73% of today's population lives in places that were more than 1.5°C warmer.
+- The global average was 1.97°C warmer.
+- 76% of the world's land area was more than 1.5°C warmer.
+- 84% of today's population lives in places that were more than 1.5°C warmer.
 
-Those are single-month readings, and single months swing. The 10-year average of Augusts from 2017 through 2026 comes in at 1.22°C, with 60% of land and 54% of people above 1.5°C. For comparison, August 1998, a record at the time thanks to a strong El Niño (the Pacific Ocean warming pattern that lifts global temperatures), had 38% of land and 23% of people above the line.
+Those are single-month readings, and single months swing. The 10-year average of Novembers from 2017 through 2026 comes in at 1.34°C, with 63% of land and 74% of people above 1.5°C. November 2026 came during a strong El Niño, the Pacific Ocean warming pattern that lifts global temperatures. For comparison, November 1997 also came during a strong El Niño and was a record at the time. It had 28% of land and 27% of people above the line.
 
 The chart under the globe makes the swing visible. In the 1880s and 1890s, before there was any trend to speak of, a warm winter over Siberia or Canada could put 20% or 30% of land above 1.5°C for a single January. What has changed is not that hot months exist. It is that the floor has risen until most months, in most places, sit above the line.
 
@@ -123,29 +125,29 @@ Station counts and distances here are ours, computed from NOAA's GHCN-M v4 file.
 
 ### Step 1: Start with what NASA already gives you
 
-NASA's file is a stack of 1,760 monthly maps, January 1880 through August 2026, each one 90 rows of latitude by 180 columns of longitude. Every cell holds a change, not a temperature: how far that month sat above or below the cell's 1951-1980 average for that calendar month. NASA chose 1951-1980 as its reference decades ago and has kept it for continuity. Nothing about our result depends on that choice, as the next step shows.
+NASA's file is a stack of 1,763 monthly maps, January 1880 through November 2026, each one 90 rows of latitude by 180 columns of longitude. Every cell holds a change, not a temperature: how far that month sat above or below the cell's 1951-1980 average for that calendar month. NASA chose 1951-1980 as its reference decades ago and has kept it for continuity. Nothing about our result depends on that choice, as the next step shows.
 
 ### Step 2: Move the baseline back to 1880-1900
 
 The 1.5°C target is measured from the pre-industrial period, which the Intergovernmental Panel on Climate Change (IPCC) defines as 1850-1900. NASA's record starts in 1880, so we use 1880-1900. For the globe as a whole, the two periods differ by a few hundredths of a degree.
 
-Here is how it works for one place. NASA says the Augusts of 1880 through 1900 in the cell that covers Paris averaged 0.44°C below that cell's normal. We call that the cell's August baseline. NASA says August 2026 in the same cell was 3.91°C above normal. The globe shows the gap between those two: 3.91 minus negative 0.44, or 4.35°C. That is how much warmer August 2026 was in Paris than the average August of 1880-1900.
+Here is how it works for one place. NASA says the Novembers of 1880 through 1900 in the cell that covers Paris averaged 0.39°C below that cell's normal. We call that the cell's November baseline. NASA says November 2026 in the same cell was 0.43°C above normal. The globe shows the gap between those two: 0.43 minus negative 0.39, or 0.82°C. That is how much warmer November 2026 was in Paris than the average November of 1880-1900.
 
-Notice that "normal" never had to be defined. Both numbers were measured from the same normal (1951-1980), so it drops out of the subtraction. Whatever period NASA had chosen, the answer would be 4.35°C.
+Notice that "normal" never had to be defined. Both numbers were measured from the same normal (1951-1980), so it drops out of the subtraction. Whatever period NASA had chosen, the answer would be 0.82°C.
 
 We do this for every cell and every calendar month separately: 16,200 cells, twelve months each, 21 baseline years averaged for each one. August is always compared with August and January with January, because a normal August and a normal January are very different things.
 
-The shift is not uniform. For the globe as a whole, 1880-1900 Augusts were about 0.18°C cooler than 1951-1980 Augusts. Over Europe the gap is 0.36°C, and over parts of the Arctic it is larger still. Some published series convert to pre-industrial by adding one worldwide number to every location. That would miss those differences. A cell-by-cell baseline keeps them.
+The shift is not uniform. For the globe as a whole, 1880-1900 Novembers were about 0.22°C cooler than 1951-1980 Novembers. Over Europe's land the gap is 0.63°C, and over parts of the Arctic it is larger still. Some published series convert to pre-industrial by adding one worldwide number to every location. That would miss those differences. A cell-by-cell baseline keeps them.
 
 ### Step 3: Borrow a baseline where 1880-1900 has no data
 
-In 1880 there were no weather stations in Antarctica, few in the interior of Africa, South America, or Asia, and none in the Arctic Ocean. NASA's grid leaves those cells empty for the early years. A cell needs at least ten of the 21 baseline years to get its own baseline. That rules out 27% of cells: Antarctica, the Amazon basin, central Africa, the Sahara and Arabia, the deserts of western China, the Arctic coasts, and much of the Southern Ocean.
+In 1880 there were no weather stations in Antarctica, few in the interior of Africa, South America, or Asia, and none in the Arctic Ocean. NASA's grid leaves those cells empty for the early years. A cell needs at least ten of the 21 baseline years to get its own baseline. That rules out 26% of cells: Antarctica, the Amazon basin, central Africa, the Sahara and Arabia, the deserts of western China, the Arctic coasts, and much of the Southern Ocean.
 
 For those cells we borrow. The baseline becomes the average baseline of the cells the same distance from the equator that do have data, the ring of cells around the Earth at that latitude. If an entire ring has none, we use the nearest ring that does.
 
-Take the cell that covers Kinshasa, in central Africa. Only 6 of the 21 Augusts from 1880 to 1900 have a value there, not enough for a baseline of its own. The ring of cells at that latitude, 5° south of the equator, has 147 cells that do have one, and their August baselines average 0.14°C below normal. Kinshasa borrows that. NASA puts August 2026 there at 1.49°C above normal, so the globe shows 1.49 minus negative 0.14, or 1.63°C above 1880-1900.
+Take the cell that covers Kinshasa, in central Africa. Only 6 of the 21 Novembers from 1880 to 1900 have a value there, not enough for a baseline of its own. The ring of cells at that latitude, 5° south of the equator, has 147 cells that do have one, and their November baselines average 0.02°C above normal. Kinshasa borrows that. NASA puts November 2026 there at 2.08°C above normal, so the globe shows 2.08 minus 0.02, or 2.06°C above 1880-1900.
 
-The South Pole is the extreme case. No cell south of 65°S has any 1880-1900 data at all, so the whole of Antarctica borrows from the ring at 65°S, a shift of 0.52°C. NASA's August 2026 value at the pole is 0.47°C below normal, which the globe shows as 0.99°C below 1880-1900.
+The South Pole is the extreme case. No cell south of 65°S has any 1880-1900 data at all, so the whole of Antarctica borrows from the ring at 65°S, a shift of 0.30°C. NASA's November 2026 value at the pole is 0.58°C below normal, which the globe shows as 0.88°C below 1880-1900.
 
 In each case the effect is one flat shift applied to NASA's values across the region. The pattern you see there is NASA's. The level is approximate. The footnote on the globe says which regions this affects, and the "Honest notes" section below says what it does to the headline numbers.
 
@@ -163,7 +165,7 @@ We hold the 2025 population fixed for every year. The number therefore reads as 
 
 ### Step 6: The 10-year average
 
-For any month and year, the 10-year view averages the ten most recent instances of that month, so August 2026 becomes the average of Augusts 2017 through 2026. A cell needs at least seven of the ten to get a value; the first years of the record show nothing until enough have accumulated. The land and population shares are recomputed from the averaged map, not averaged from the single-month shares, which matters: the average of ten maps can sit under 1.5°C in a place where several single months were over it.
+For any month and year, the 10-year view averages the ten most recent instances of that month, so November 2026 becomes the average of Novembers 2017 through 2026. A cell needs at least seven of the ten to get a value; the first years of the record show nothing until enough have accumulated. The land and population shares are recomputed from the averaged map, not averaged from the single-month shares, which matters: the average of ten maps can sit under 1.5°C in a place where several single months were over it.
 
 ### Step 7: The color scale
 
@@ -175,15 +177,15 @@ Color values are stored at a tenth of a degree, which is enough for the eye. All
 
 The globe is drawn by your device's graphics chip, using code we wrote rather than an off-the-shelf mapping tool. For every pixel on the screen, the page works out which point on a sphere it is looking at, converts that to latitude and longitude, and blends the four surrounding cells so the coloring is continuous rather than blocky. Coastlines and borders are drawn once onto a flat map image and wrapped around the same sphere. Dragging changes the rotation; nothing else is recomputed.
 
-Each calendar month's 147 years of maps ship as one compressed file of under a megabyte. August is built into the page. The other eleven months, and the NASA baseline view, download the first time you select them.
+Each calendar month's 147 years of maps ship as one compressed file of under a megabyte. The latest month is built into the page. The other eleven months, and the NASA baseline view, download the first time you select them.
 
 ### Step 9: NASA's 1951-1980 view
 
 A reader pointed out that 1880-1900 has very little data, especially at sea. Ships covered only a small part of the ocean then, and NASA's ocean source fills the gaps with statistical estimates. To offer a view that leans on more measurements, the globe has a toggle that uses NASA's own 1951-1980 baseline. It shows NASA's values as published, with no baseline shift and no borrowed baselines, and it starts in 1951.
 
-The numbers are lower in this view because 1951-1980 was already warmer than 1880-1900. For August the gap is 0.18°C worldwide, and it ranges from 0.16°C to 0.32°C depending on the month. Against 1951-1980, August 2026 was 1.42°C warmer, with 69% of land and 58% of people more than 1.5°C above it. The 10-year average of Augusts is 1.04°C, with 42% of land and 29% of people above the line.
+The global average is lower in this view because 1951-1980 was already warmer than 1880-1900. For November the gap is 0.22°C worldwide, and it ranges from 0.16°C to 0.32°C depending on the month. Against 1951-1980, November 2026 was 1.74°C warmer, with 77% of land and 77% of people more than 1.5°C above it. The land share is slightly higher in this view because some places, Antarctica among them, had cooler Novembers in 1951-1980 than in our 1880-1900 baseline. The 10-year average of Novembers is 1.11°C, with 45% of land and 45% of people above the line.
 
-The places that stand out are largely the same in both views. For August 2026 the two maps have a correlation of 0.94, and 87% of the warmest fifth of the map is the same under both.
+The places that stand out are largely the same in both views. For November 2026 the two maps have a correlation of 0.97, and 87% of the warmest fifth of the map is the same under both.
 
 ## Updating
 
@@ -199,9 +201,9 @@ We would rather tell you the edges of this than have you find them.
 
 **1880-1900 is not 1850-1900.** The IPCC's pre-industrial period starts thirty years earlier than NASA's record. Globally the difference is small. Regionally it can matter: the 1880s and 1890s were a cold stretch in Europe compared with the decades before, so European changes measured from 1880-1900 run about 0.2 to 0.3°C higher than the figures that Copernicus, the European Union's climate service, and the European Environment Agency publish against 1850-1900. When you quote a number from this globe, say "vs. 1880-1900."
 
-**A single month is noisy.** The 1.5°C target is a twenty-year global average. One August in one place is neither. The single-month view is there because the swings are the point; the 10-year average is there because it is closer to what the target means. Both are labeled.
+**A single month is noisy.** The 1.5°C target is a twenty-year global average. One November in one place is neither. The single-month view is there because the swings are the point; the 10-year average is there because it is closer to what the target means. Both are labeled.
 
-**Borrowed baselines cover a quarter of the land and a tenth of the people.** For Antarctica, the tropical interiors, the deserts of western China, and the Arctic coasts, the baseline is borrowed from the ring of cells at the same latitude (Step 3). Those cells hold 27% of the world's land area and 11% of today's population. Recomputing the August 2026 shares using only cells with their own baseline moves the land figure from 77% to 74% and the population figure from 73% to 72%. For the 10-year average the land figure moves from 60% to 63%. The headline numbers are not sensitive to it, but the map in those regions is a pattern with an uncertain level.
+**Borrowed baselines cover a quarter of the land and a tenth of the people.** For Antarctica, the tropical interiors, the deserts of western China, and the Arctic coasts, the baseline is borrowed from the ring of cells at the same latitude (Step 3). Those cells hold 27% of the world's land area and 11% of today's population. Recomputing the November 2026 shares using only cells with their own baseline moves the land figure from 76% to 80% and the population figure from 84% to 85%. For the 10-year average the land figure moves from 63% to 74%, so that number depends on the borrowed baselines much more than the others do. The map in those regions is a pattern with an uncertain level.
 
 **Early data is thin, and much of it is filled in.** In the 1880s, ships measured only a small part of the ocean, and stations covered only parts of the land. NASA's ocean source (ERSST) fills the gaps with statistical estimates based on patterns from better-measured decades. These are not climate model runs. About 42% of the planet had a direct reading in a typical month of the 1880s, against about 85% today, and NASA's published map carries values for about 86% of the surface in those early years. NASA puts the 95% range on the global average at about 0.11°C in the 1880s and about 0.04°C in recent decades. Step 0 has the detail. Worth knowing: the widest error bars in the record are not the 1880s but 1941 through 1945, when wartime changed how ships measured. The 1951-1980 view (Step 9) is there for readers who would rather lean on better-measured years.
 
@@ -209,9 +211,9 @@ We would rather tell you the edges of this than have you find them.
 
 **Population is today's.** See Step 5. The population share for 1900 is about where people live now, not then.
 
-**The latest month has holes.** Station reports arrive late. In the September 2026 release, 22 cells over Zambia, Zimbabwe, and Botswana had no August value even though every August from 2015 to 2025 does. NASA usually fills these in a later release, and the globe will pick that up on the next refresh.
+**The latest month has holes.** Station reports arrive late. In the December 2026 release, 9 cells had no November value even though every November from 2015 to 2025 does. Eight are over Angola, Namibia, and Botswana, and one is over Somalia. NASA usually fills these in a later release, and the globe will pick that up on the next refresh.
 
-**Antarctica is in the land share.** It is 8% of the world's land area, has almost no permanent population, and swings by several degrees from one month to the next. It is land, so it is counted. Leaving it out would move the August 2026 land figure from 77% to 78%.
+**Antarctica is in the land share.** It is 8% of the world's land area, has almost no permanent population, and swings by several degrees from one month to the next. It is land, so it is counted. Leaving it out would move the November 2026 land figure from 76% to 82%.
 
 **Sea ice is blank.** NASA does not report a value over sea ice. The gray wedges around Antarctica and in the Arctic Ocean are that, not an error.
 
@@ -231,7 +233,7 @@ The code, the build steps, and the published files are in [our GitHub repository
 
 ### What are the basic facts on climate change this map shows?
 
-Four things. The world as a whole was 1.60°C warmer in August 2026 than in the Augusts of 1880-1900, and the 10-year average of Augusts is 1.22°C warmer. Land has warmed more than the oceans. The Arctic has warmed most of all, by 3°C or more in many months. And warming is not a smooth line: single months swing above and below the trend, which is why the globe lets you play through every year.
+Four things. The world as a whole was 1.97°C warmer in November 2026 than in the Novembers of 1880-1900, and the 10-year average of Novembers is 1.34°C warmer. Land has warmed more than the oceans. The Arctic has warmed most of all, by 3°C or more in many months. And warming is not a smooth line: single months swing above and below the trend, which is why the globe lets you play through every year.
 
 ### What does 1.5°C above pre-industrial mean?
 
@@ -239,7 +241,7 @@ It means the global average surface temperature, averaged over many years, is 1.
 
 ### Has the world already passed 1.5°C?
 
-Single years have. Copernicus reported 2024 as the first calendar year above 1.5°C, and August 2026 at 1.65°C against 1850-1900. The target refers to a long-term average, and by that measure the world was close to but not yet at 1.5°C as of 2026. On this globe, the 10-year average of Augusts from 2017 to 2026 is 1.22°C against 1880-1900.
+Single years have. Copernicus reported 2024 as the first calendar year above 1.5°C, and November 2026 at 2.05°C, the first month above 2°C, against 1850-1900. The target refers to a long-term average, and by that measure the world was close to but not yet at 1.5°C as of 2026. On this globe, the 10-year average of Novembers from 2017 to 2026 is 1.34°C against 1880-1900.
 
 ### Why does the map use 1880-1900 instead of 1850-1900?
 
@@ -265,11 +267,11 @@ In a typical month of the 1880s, about 42% of the planet's surface had a direct 
 
 ### What changes with the 1951-1980 baseline?
 
-The numbers go down, because 1951-1980 was already warmer than 1880-1900. The places that warmed most stay largely the same. That view starts in 1951, so it uses none of the thinner early data. For August 2026 it shows 1.42°C of warming, compared with 1.60°C against 1880-1900.
+The global average goes down, because 1951-1980 was already warmer than 1880-1900. The places that warmed most stay largely the same. That view starts in 1951, so it uses none of the thinner early data. For November 2026 it shows 1.74°C of warming, compared with 1.97°C against 1880-1900.
 
 ### How does this compare with satellite records?
 
-Satellites have measured the air a few miles above the surface since 1979. From January 1979 through August 2026, the University of Alabama in Huntsville (UAH) satellite record warmed about 0.16°C per decade, and NASA's surface record about 0.21°C per decade. They measure different things, but both show warming, and both show it faster since 2004.
+Satellites have measured the air a few miles above the surface since 1979. From January 1979 through November 2026, the University of Alabama in Huntsville (UAH) satellite record warmed about 0.16°C per decade, and NASA's surface record about 0.21°C per decade. They measure different things, but both show warming, and both show it faster since 2004.
 
 ### Why does a single month look so different from the 10-year average?
 

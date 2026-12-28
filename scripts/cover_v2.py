@@ -1,10 +1,11 @@
 """Cover for climate-globe in the new site design: words on the left, the globe on the right, on white.
 
-Same data and same view as the first cover (the globe's #hero=1 mode): August 2026 compared with the 1880-1900
-average, centered on 25 W, 18 N, from the saved file the live globe reads (dist/data/m08.gz). Nothing is downloaded.
+Same data and same view as the first cover (the globe's #hero=1 mode): the latest month in the
+data compared with the 1880-1900 average, centered on 25 W, 18 N, from the saved file the live globe reads (dist/data/mMM.gz). Nothing is downloaded.
 
     .venv/bin/python scripts/cover_v2.py
 """
+import calendar
 import gzip
 import json
 import struct
@@ -26,7 +27,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SLUG = "climate-globe"
 OUT = ROOT / "posts" / SLUG / "images" / "v2" / f"{SLUG}-hero-1680x1080.png"
 LON0, LAT0 = np.deg2rad(-25), np.deg2rad(18)
-YEAR, RANGE = 2026, 6
+META = json.loads((ROOT / "data" / "work" / "meta.json").read_text())
+MONTH, YEAR, RANGE = META["latest_month"], META["latest_year"], 6
+WHEN = f"{calendar.month_name[MONTH]} {YEAR}"
 # Below and above a middle value: D4TP blue and dark orange around the neutral gray, a darker step past 4 degrees.
 DARK_ORANGE = "#8a3d00"
 CMAP = LinearSegmentedColormap.from_list("anomaly", [
@@ -69,19 +72,19 @@ def cover_figure(kicker, headline, subline):
 
 
 def load():
-    b = gzip.decompress((ROOT / "dist" / "data" / "m08.gz").read_bytes())
+    b = gzip.decompress((ROOT / "dist" / "data" / f"m{MONTH:02d}.gz").read_bytes())
     assert b[:4] == b"CGM1"
     n, first, h, w = struct.unpack("<HHHH", b[4:12])
     q = np.frombuffer(b[12:12 + n * h * w], np.uint8).reshape(n, h, w)[YEAR - first]
     x = np.where(q == 0, np.nan, (q.astype(float) - 128) / 10)
-    # the numbers printed on the first cover: +1.60 on average, 77% of land and 73% of people above 1.5
+    # the average of the drawn map has to match the one the globe page shows
     area = np.cos(np.deg2rad(np.arange(-89, 90, 2)))[:, None] * np.ones((1, w))
     ok = ~np.isnan(x)
     mean = (x * area)[ok].sum() / area[ok].sum()
-    s = json.loads((ROOT / "data" / "work" / "stats.json").read_text())["8"]["single"][YEAR - first]
+    s = json.loads((ROOT / "data" / "work" / "stats.json").read_text())[str(MONTH)]["single"][YEAR - first]
     got = (round(mean, 2), round(s["mean"], 2), round(100 * s["land"]), round(100 * s["pop"]))
-    assert got == (1.60, 1.60, 77, 73), got
-    print("August 2026: mean %.2f; saved stats %.2f, land %d%%, people %d%%" % got)
+    assert abs(got[0] - got[1]) <= 0.011, got
+    print(WHEN + ": mean %.2f; saved stats %.2f, land %d%%, people %d%%" % got)
     return x
 
 
@@ -113,7 +116,7 @@ def lines(layer):
 def main():
     x = load()
     fig, axes = cover_figure("INTERACTIVE GLOBE", ["How much", "warmer is", "each part of", "the world?"],
-                             ["August 2026 against", "the 1880-1900 average"])
+                             [f"{WHEN} against", "the 1880-1900 average"])
     size, left, top = 780, 770, 90
     ax = axes(left, top, size, size)
     n = size * 3

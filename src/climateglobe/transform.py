@@ -172,7 +172,7 @@ def main():
     meta = {"lat": lat.tolist(), "lon": lon.tolist(), "threshold": C.THRESHOLD,
             "baseline": [C.BASELINE_START, C.BASELINE_END], "trailing": C.TRAILING_YEARS,
             "q_scale": C.Q_SCALE, "q_offset": C.Q_OFFSET, "years": {}, "fallback_cells": {},
-            "nasa_start": C.NASA_START}
+            "nasa_start": C.NASA_START, "latest_month": int(months[-1]), "latest_year": int(years[-1])}
     meta["offset"] = {}
     stats = {}
     for m in range(1, 13):
@@ -201,14 +201,15 @@ def main():
 
     # ------------------------------------------------------------ tie-out
     print("\nTIE-OUT")
-    m = C.DEFAULT_MONTH
+    m, ly = int(months[-1]), int(years[-1])        # the latest month in NASA's file
+    name = C.MONTH_NAMES[m - 1]
     sel = np.where(months == m)[0]
     yrs = years[sel]
     off = float(np.nansum(base[m - 1] * area) / area[~np.isnan(base[m - 1])].sum())
-    print(f"August baseline (1880-1900 minus 1951-1980), area-weighted: {off:+.3f} C")
-    print(f"August cells using zonal fallback baseline: {int(fallback[m-1].sum())} of {fallback[m-1].size}")
-    print(f"{'August':>8} {'vs1951-80':>10} {'vs1880-1900':>12} {'%land>1.5':>10} {'%pop>1.5':>9} {'cov_land':>9} {'cov_pop':>8} {'NASA %land':>10} {'NASA %pop':>9}")
-    for y in (2026, 2024, 2016, 1998, 1950, 1900):
+    print(f"{name} baseline (1880-1900 minus 1951-1980), area-weighted: {off:+.3f} C")
+    print(f"{name} cells using zonal fallback baseline: {int(fallback[m-1].sum())} of {fallback[m-1].size}")
+    print(f"{name:>9} {'vs1951-80':>10} {'vs1880-1900':>12} {'%land>1.5':>10} {'%pop>1.5':>9} {'cov_land':>9} {'cov_pop':>8} {'NASA %land':>10} {'NASA %pop':>9}")
+    for y in (ly, ly - 1, ly - 2, 2016, 1998, 1950, 1900):
         i = int(np.where(yrs == y)[0][0])
         raw = anom[sel[i]]
         s = stats[str(m)]["single"][i]
@@ -218,10 +219,10 @@ def main():
             sn = stats[str(m)]["single_nasa"][y - C.NASA_START]
             assert abs(sn["mean"] - raw_mean) < 1e-9, "NASA-baseline mean must equal the raw grid mean"
             nasa_cols = f"{100*sn['land']:>9.1f}% {100*sn['pop']:>8.1f}%"
-        print(f"{y:>8} {raw_mean:>+10.3f} {s['mean']:>+12.3f} {100*s['land']:>9.1f}% {100*s['pop']:>8.1f}% {100*s['cov_land']:>8.1f}% {100*s['cov_pop']:>7.1f}% {nasa_cols}")
-    print("NASA GLB.Ts+dSST table, Aug 2026 vs 1951-1980: +1.40")
-    # independent brute-force recomputation for Aug 2026
-    i = int(np.where(yrs == 2026)[0][0])
+        print(f"{y:>9} {raw_mean:>+10.3f} {s['mean']:>+12.3f} {100*s['land']:>9.1f}% {100*s['pop']:>8.1f}% {100*s['cov_land']:>8.1f}% {100*s['cov_pop']:>7.1f}% {nasa_cols}")
+    print(f"Compare the {ly} vs1951-80 value with {name} {ly} in NASA's GLB.Ts+dSST table")
+    # independent brute-force recomputation for the latest month
+    i = int(np.where(yrs == ly)[0][0])
     x = anom[sel[i]] - base[m - 1]
     num_l = den_l = num_p = den_p = 0.0
     for r in range(len(lat)):
@@ -232,10 +233,10 @@ def main():
             den_l += wl * landfrac[r, c]; den_p += pop[r, c]
             if x[r, c] > C.THRESHOLD:
                 num_l += wl * landfrac[r, c]; num_p += pop[r, c]
-    print(f"brute-force Aug 2026: %land>1.5 = {100*num_l/den_l:.2f}%   %pop>1.5 = {100*num_p/den_p:.2f}%")
+    print(f"brute-force {name} {ly}: %land>1.5 = {100*num_l/den_l:.2f}%   %pop>1.5 = {100*num_p/den_p:.2f}%")
     t = stats[str(m)]["trailing"][i]
-    print(f"10-yr trailing Aug 2017-2026: mean {t['mean']:+.3f}  %land>1.5 {100*t['land']:.1f}%  %pop>1.5 {100*t['pop']:.1f}%")
-    t = stats[str(m)]["trailing_nasa"][2026 - C.NASA_START]
+    print(f"10-yr trailing {name} {ly - 9}-{ly}: mean {t['mean']:+.3f}  %land>1.5 {100*t['land']:.1f}%  %pop>1.5 {100*t['pop']:.1f}%")
+    t = stats[str(m)]["trailing_nasa"][ly - C.NASA_START]
     first = next(k for k, v in enumerate(stats[str(m)]["trailing_nasa"]) if v)
     print(f"first NASA-view 10-year average: {C.NASA_START + first}")
     print(f"  same, NASA 1951-1980 baseline: mean {t['mean']:+.3f}  %land>1.5 {100*t['land']:.1f}%  %pop>1.5 {100*t['pop']:.1f}%")

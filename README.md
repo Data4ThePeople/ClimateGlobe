@@ -47,8 +47,8 @@ cd dist && python3 -m http.server 8765     # http://localhost:8765/index.html
 
 ## What ships
 
-`dist/index.html` is one file with the CSS, JS, coastlines and the August
-frames inlined, so it opens from disk. The other eleven months live in
+`dist/index.html` is one file with the CSS, JS, coastlines and the latest
+month inlined, so it opens from disk. The other eleven months live in
 `dist/data/m01.gz` .. `m12.gz` (about 0.9 MB each) and are fetched relative to
 the page the first time that month is selected. The NASA-baseline frames live
 in `dist/data/nasa/m01.gz` .. `m12.gz` and load only when that view is on.

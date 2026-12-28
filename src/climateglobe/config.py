@@ -67,4 +67,3 @@ Q_SCALE = 10.0
 Q_OFFSET = 128
 MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
                "August", "September", "October", "November", "December"]
-DEFAULT_MONTH = 8
